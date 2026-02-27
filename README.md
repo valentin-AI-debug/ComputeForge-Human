@@ -1,2 +1,2 @@
-API Automation Framework for SaaS Subscription Catalog Management using Playwright + TypeScript
+Automation validating subscription catalog lifecycle and pricing evolution for a cloud platform using Stripe APIs.
 
