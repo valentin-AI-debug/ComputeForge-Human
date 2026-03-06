@@ -8,7 +8,7 @@ export class ProductValidator {
                     console.log(`Field ${key} is present in the response.`)
                 }
                 else {
-               throw new Error(`Response is missing expected property: ${value}`);
+              throw new Error(`Response is missing expected property: ${key} with value: ${value}`);
             }
         }
     }
