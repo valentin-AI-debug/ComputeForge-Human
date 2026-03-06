@@ -1,6 +1,8 @@
 import { test as base } from '@playwright/test';
 import { StripeApiClient } from '../src/api/StripeApiClient';
-import { succesfullBasicProoduct, succesfullProductWithAllBasicFields, failedProduct  } from '../src/api/StripeFactory';
+import { succesfullBasicProoduct} from '../src/api/StripeFactory';
+import {ProductValidator} from '../src/api/StripeProductValidator';
+
 type stripeFixture = {
     stripeClient: StripeApiClient
 }
@@ -20,6 +22,8 @@ test.describe('Product Creation', () => {
 test('should create a basic subscription product', async ({ stripeClient }) => {     
     const response = await stripeClient.createProduct(succesfullBasicProoduct)
     console.log(response)
+    const validator = new ProductValidator()
+    validator.validateProductResponse(succesfullBasicProoduct, response)
 });
 
 // test('should create an extended subscription product', async ({ stripeClient }) => {     
