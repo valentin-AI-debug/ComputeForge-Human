@@ -1,0 +1,46 @@
+✅ SYSTEM CONTEXT (Locked)
+
+Our fictional company manages subscription plans for a cloud platform.
+Meaning:
+Product = subscription plan
+Price = billing option
+Products evolve over time
+Prices are immutable
+Products are archived, not deleted
+
+✅ USE CASES (High Level)
+
+These are business actions, not endpoints.
+
+UC1 — Create Subscription Plan
+Platform creates a new sellable plan.
+Example:
+Compute Starter
+Compute Pro
+
+UC2 — Add Billing Option To Plan
+Attach pricing model to existing plan.
+Example:
+monthly
+yearly
+
+UC3 — Retrieve Catalog Information
+System retrieves available plans and prices.
+Used by frontend/catalog services.
+
+UC4 — Update Plan Metadata
+Business updates description or metadata.
+(Not pricing.)
+
+UC5 — Archive Subscription Plan
+Plan becomes unavailable for new customers.
+Historical data remains.
+
+UC6 — Introduce New Pricing Version
+Business changes cost without breaking existing subscriptions.
+Old price remains active/inactive.
+
+UC7 — Prevent Invalid Catalog State
+System should reject logically unsafe operations.
+Example:
+pricing archived product
