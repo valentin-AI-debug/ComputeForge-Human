@@ -1,24 +1,22 @@
-import { APIRequestContext } from "@playwright/test";
 import 'dotenv/config'
+import Stripe from 'stripe'
+const stripe = new Stripe(process.env.HEADERS || "")
 
 export class StripeApiClient {
-  private static instance: StripeApiClient | null
-  requestContext : APIRequestContext
+  private static instance: StripeApiClient | null = null
+  stripe : typeof stripe
+  private constructor(stripeString: typeof stripe) {
+  this.stripe  = stripeString
+  }
 
-  private constructor(stripeString: APIRequestContext) {
-    this.requestContext  = stripeString
+  async createProduct(productData: Stripe.ProductCreateParams) {
+    const response = await this.stripe.products.create(productData)
+    return response
   }
-  createProduct(productData: CreateProductRequest) {
-    return this.requestContext.post(process.env.URL!, {
-        headers: {
-            "Authorization": `Bearer ${process.env.HEADERS}`
-        },
-        data: productData
-    })
-  }
-  public static getInstance(requestContext : APIRequestContext): StripeApiClient {
+
+  public static getInstance(): StripeApiClient {
     if (this.instance === null) {
-      this.instance = new StripeApiClient(requestContext );
+      this.instance = new StripeApiClient(stripe );
     }
     return this.instance;
   }
