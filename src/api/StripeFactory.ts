@@ -2,10 +2,10 @@ import { CreateProductRequest } from "../shared-types/sharedTypes"
 
 class BasicProduct implements CreateProductRequest {
     name = ""
-    active? = true
-    description? = ""
-    images?: string[] = []
-    metadata? = {}
+    active? : boolean
+    description? : string
+    images?: string[] 
+    metadata? : Record<string, string>
     default_price_data?: {
     currency : string
     unit_amount : number
@@ -14,7 +14,7 @@ class BasicProduct implements CreateProductRequest {
       interval_count?: number
     }   
 }
-    marketing_features? = []
+    marketing_features?: []
     package_dimensions? : {
     height: number
     length: number
