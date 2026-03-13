@@ -13,6 +13,10 @@ export class StripeApiClient {
     const response = await this.stripe.products.create(productData)
     return response
   }
+  async createPrice(priceData: Stripe.PriceCreateParams) {
+    const response = await this.stripe.prices.create(priceData)
+    return response
+  }
 
   public static getInstance(): StripeApiClient {
     if (this.instance === null) {
