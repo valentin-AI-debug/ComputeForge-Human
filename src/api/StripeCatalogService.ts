@@ -41,10 +41,10 @@ class CatalogService {
     async provisionStarterPlan(): Promise<void> {
        this.starterProduct.id = (await this.product.createProduct({
             "description": "Starter AI Product Description",
-            "marketing_features": [{
-                "feature": "Basic AI capabilities",
-                "benefits": ["Access to basic AI tools", "Community support"]
-            }],
+            "marketing_features": [
+               {"name": "feature : Basic AI capabilities"},
+               {"name": "benefits: Access to basic AI tools, Community support"}
+            ],
             "name": "Starter AI Product ",
             "url": "https://example.com/starter-product"
         })).id
@@ -74,10 +74,11 @@ class CatalogService {
     async provisionProfessionalPlan(): Promise<void> {
        this.professionalProduct.id =  (await this.product.createProduct({
     "description": "Professional AI Product Description",
-  "marketing_features": [{
-      "feature": "Advanced AI capabilities",
-      "benefits": ["Access to advanced AI tools", "Priority support"]
-    }],
+  "marketing_features": 
+  [
+  {"name":  "feature:Advanced AI capabilities",},
+  {"name" : "benefits:Access to advanced AI tools, Priority support"}
+ ],
    "name": "Professional AI Product",
    "url": "https://example.com/professional-product"
   })).id
@@ -107,10 +108,11 @@ class CatalogService {
     async provisionEnterprisePlan(): Promise<void> {
         this.enterpriseProduct.id = (await this.product.createProduct({
     "description": "Enterprise AI Product Description",
-    "marketing_features": [{
-      "feature": "Enterprise AI capabilities",
-      "benefits": ["Access to enterprise AI tools", "Dedicated support"]
-    }],
+    "marketing_features": 
+    [
+      {name: "feature :Enterprise AI capabilities"},
+      {name: "benefits :Access to enterprise AI tools, Dedicated support"}
+    ],
     "name": "Enterprise AI Product",
     "url": "https://example.com/enterprise-product"
   })).id
