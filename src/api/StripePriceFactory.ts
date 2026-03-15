@@ -1,6 +1,6 @@
 
 
-class BasicPrice implements CreatePriceRequest {
+export class BasicPrice implements CreatePriceRequest {
   "name": string
   "object": Record<string, string>
   "active": boolean
@@ -21,7 +21,7 @@ class BasicPrice implements CreatePriceRequest {
   "unit_amount": number
   "unit_amount_decimal": number
 }
-class ProvisionStarterPlanPrice extends BasicPrice {
+export class ProvisionStarterPlanPrice extends BasicPrice {
   constructor(productId: string) {
     super()
   this.product = productId
@@ -37,7 +37,7 @@ class ProvisionStarterPlanPrice extends BasicPrice {
   this.tiers_mode = "volume"
     }
 }
-class ProvisionProfessionalPlanPrice extends BasicPrice {
+export class ProvisionProfessionalPlanPrice extends BasicPrice {
   constructor(productId: string) {
     super()
     this.product = productId
@@ -53,7 +53,7 @@ class ProvisionProfessionalPlanPrice extends BasicPrice {
   this.tiers_mode = "volume"
 }
 }
-class ProvisionEnterprisePlanPrice extends BasicPrice {
+export class ProvisionEnterprisePlanPrice extends BasicPrice {
   constructor(productId: string) {      
     super()
     this.product = productId
@@ -69,6 +69,6 @@ class ProvisionEnterprisePlanPrice extends BasicPrice {
   this.tiers_mode = "graduated"
 }
 }
-const createPrice = (priceLiteral: typeof ProvisionStarterPlanPrice | typeof ProvisionProfessionalPlanPrice | typeof ProvisionEnterprisePlanPrice, priceId: string) => {
+export const createPrice = (priceLiteral: typeof ProvisionStarterPlanPrice | typeof ProvisionProfessionalPlanPrice | typeof ProvisionEnterprisePlanPrice, priceId: string) => {
     return new priceLiteral(priceId)
 }
