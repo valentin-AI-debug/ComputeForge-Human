@@ -39,50 +39,27 @@ class CatalogService {
     }
 
     async provisionStarterPlan(): Promise<void> {
-       const startedPriceBody = createPrice(ProvisionStarterPlanPrice, this.starterProduct.id)
        this.starterProduct.id = (await this.product.createProduct({
-            "description": "Starter AI Product Description",
-            "marketing_features": [
-               {"name": "feature : Basic AI capabilities"},
-               {"name": "benefits: Access to basic AI tools, Community support"}
-            ],
-            "name": "Starter AI Product ",
-            "url": "https://example.com/starter-product"
         })).id
-
+       const startedPriceBody = createPrice(ProvisionStarterPlanPrice, this.starterProduct.id)
     this.price.createAPrice(startedPriceBody)
     }
 
     async provisionProfessionalPlan(): Promise<void> {
+       const professionalProductBody = this.product.createProduct(ProvisionProfessionalPlanBody)
+       this.professionalProduct.id =  (await this.product.createProduct(professionalProductBody)).id
        const professionalPriceBody = createPrice(ProvisionProfessionalPlanPrice, this.professionalProduct.id) 
-       this.professionalProduct.id =  (await this.product.createProduct({
-    "description": "Professional AI Product Description",
-  "marketing_features": 
-  [
-  {"name":  "feature:Advanced AI capabilities",},
-  {"name" : "benefits:Access to advanced AI tools, Priority support"}
- ],
-   "name": "Professional AI Product",
-   "url": "https://example.com/professional-product"
-  })).id
       this.price.createAPrice(professionalPriceBody)
 }
 
     async provisionEnterprisePlan(): Promise<void> {
-        const enterprisePriceBody = createPrice(ProvisionEnterprisePlanPrice, this.enterpriseProduct.id)
         this.enterpriseProduct.id = (await this.product.createProduct({
-    "description": "Enterprise AI Product Description",
-    "marketing_features": 
-    [
-      {name: "feature :Enterprise AI capabilities"},
-      {name: "benefits :Access to enterprise AI tools, Dedicated support"}
-    ],
-    "name": "Enterprise AI Product",
-    "url": "https://example.com/enterprise-product"
   })).id
+       const enterprisePriceBody = createPrice(ProvisionEnterprisePlanPrice, this.enterpriseProduct.id)
         this.price.createAPrice(enterprisePriceBody)
     }
     archiveProduct(productId: string): void {
         this.product.stripeClient.products.update(productId, {active: false})
     }
 }
+
