@@ -39,6 +39,7 @@ class CatalogService {
     }
 
     async provisionStarterPlan(): Promise<void> {
+       const startedPriceBody = createPrice(ProvisionStarterPlanPrice, this.starterProduct.id)
        this.starterProduct.id = (await this.product.createProduct({
             "description": "Starter AI Product Description",
             "marketing_features": [
@@ -49,29 +50,11 @@ class CatalogService {
             "url": "https://example.com/starter-product"
         })).id
 
-    this.price.createAPrice({
-  "object": "price",
-  "active": true,
-  "billing_scheme": "flat",
-  "currency": "usd",
-  "custom_unit_amount": null,
-  "product": this.starterProduct.id,
-  "recurring": {
-    "interval": "month",
-    "interval_count": 1,
-    "trial_period_days": null,
-    "usage_type": "licensed"
-  },
-  "tax_behavior": "unspecified",
-  "tiers_mode": "volume",
-  "transform_quantity": null,
-  "type": "recurring",
-  "unit_amount": 1000,
-  "unit_amount_decimal": "1000"
-        });
+    this.price.createAPrice(startedPriceBody)
     }
 
     async provisionProfessionalPlan(): Promise<void> {
+       const professionalPriceBody = createPrice(ProvisionProfessionalPlanPrice, this.professionalProduct.id) 
        this.professionalProduct.id =  (await this.product.createProduct({
     "description": "Professional AI Product Description",
   "marketing_features": 
@@ -82,30 +65,11 @@ class CatalogService {
    "name": "Professional AI Product",
    "url": "https://example.com/professional-product"
   })).id
-      this.price.createAPrice({
-  "object": "price",
-  "active": true,
-  "billing_scheme": "tiered",
-  "currency": "usd",
-  "custom_unit_amount": null,
-  "product": this.professionalProduct.id,
-  "recurring": {
-    "interval": "month",
-    "interval_count": 1,
-    "trial_period_days": null,
-    "usage_type": "licensed"
-  },
-  "tax_behavior": "unspecified",
-  "tiers_mode": "volume",
-  "transform_quantity": null,
-  "type": "recurring",
-  "unit_amount": 1000,
-  "unit_amount_decimal": "1000"})
-    }
-
-
+      this.price.createAPrice(professionalPriceBody)
+}
 
     async provisionEnterprisePlan(): Promise<void> {
+        const enterprisePriceBody = createPrice(ProvisionEnterprisePlanPrice, this.enterpriseProduct.id)
         this.enterpriseProduct.id = (await this.product.createProduct({
     "description": "Enterprise AI Product Description",
     "marketing_features": 
@@ -116,26 +80,7 @@ class CatalogService {
     "name": "Enterprise AI Product",
     "url": "https://example.com/enterprise-product"
   })).id
-        this.price.createAPrice({
-  "object": "price",
-  "active": true,
-  "billing_scheme": "tiered",
-  "currency": "usd",
-  "custom_unit_amount": null,
-  "product": this.enterpriseProduct.id,
-  "recurring": {
-    "interval": "month",
-    "interval_count": 1,
-    "trial_period_days": null,
-    "usage_type": "licensed"
-  },
-  "tax_behavior": "unspecified",
-  "tiers_mode": "graduated",
-  "transform_quantity": null,
-  "type": "recurring",
-  "unit_amount": 1000,
-  "unit_amount_decimal": "1000"
-        })
+        this.price.createAPrice(enterprisePriceBody)
     }
     archiveProduct(productId: string): void {
         this.product.stripeClient.products.update(productId, {active: false})
