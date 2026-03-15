@@ -1,5 +1,7 @@
 import { Stripe } from "stripe"
 import { StripeApiClient } from "./StripeApiClient"
+import { ProvisionEnterprisePlanPrice, ProvisionStarterPlanPrice, ProvisionProfessionalPlanPrice, createPrice } from "./StripePriceFactory";
+import { ProvisionEnterprisePlanBody, ProvisionProfessionalPlanBody, ProvisionStarterPlanBody } from "./StripeProductFactory";
 
 class Product {
     stripeClient: any;
@@ -39,22 +41,19 @@ class CatalogService {
     }
 
     async provisionStarterPlan(): Promise<void> {
-       this.starterProduct.id = (await this.product.createProduct({
-        })).id
+       this.starterProduct.id = (await this.product.createProduct(ProvisionStarterPlanBody)).id
        const startedPriceBody = createPrice(ProvisionStarterPlanPrice, this.starterProduct.id)
     this.price.createAPrice(startedPriceBody)
     }
 
     async provisionProfessionalPlan(): Promise<void> {
-       const professionalProductBody = this.product.createProduct(ProvisionProfessionalPlanBody)
-       this.professionalProduct.id =  (await this.product.createProduct(professionalProductBody)).id
+       this.professionalProduct.id =  (await this.product.createProduct(ProvisionProfessionalPlanBody)).id
        const professionalPriceBody = createPrice(ProvisionProfessionalPlanPrice, this.professionalProduct.id) 
       this.price.createAPrice(professionalPriceBody)
 }
 
     async provisionEnterprisePlan(): Promise<void> {
-        this.enterpriseProduct.id = (await this.product.createProduct({
-  })).id
+        this.enterpriseProduct.id = (await this.product.createProduct(ProvisionEnterprisePlanBody)).id
        const enterprisePriceBody = createPrice(ProvisionEnterprisePlanPrice, this.enterpriseProduct.id)
         this.price.createAPrice(enterprisePriceBody)
     }
