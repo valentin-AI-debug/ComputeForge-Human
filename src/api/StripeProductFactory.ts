@@ -1,6 +1,6 @@
 import { CreateProductRequest } from "../shared-types/sharedTypes"
 
-class BasicProduct implements CreateProductRequest {
+export class BasicProduct implements CreateProductRequest {
     name = ""
     description? : string
     images?: string[] 
@@ -26,7 +26,7 @@ class BasicProduct implements CreateProductRequest {
     url: string
 }
 
-class ProvisionStarterPlanBody extends BasicProduct {
+export class ProvisionStarterPlanBody extends BasicProduct {
     constructor() {
         super()
          this.description = "Starter AI Product Description",
@@ -38,7 +38,7 @@ class ProvisionStarterPlanBody extends BasicProduct {
     }
 }
 
-class ProvisionProfessionalPlanBody extends BasicProduct {
+export class ProvisionProfessionalPlanBody extends BasicProduct {
     constructor() {
         super()
          this.description = "Professional AI Product Description",
@@ -50,7 +50,7 @@ class ProvisionProfessionalPlanBody extends BasicProduct {
    this.url = "https://example.com/professional-product"
     }
 }
-class ProvisionEnterprisePlanBody extends BasicProduct {
+export class ProvisionEnterprisePlanBody extends BasicProduct {
     constructor() {
         super()
         this.description = "Enterprise AI Product Description",
@@ -70,8 +70,6 @@ class FailedRequest extends BasicProduct  {
          this.description = 'This is a product without a name'
     }
 }
-
-export const provisionStarterPlanBody: CreateProductRequest= new ProvisionStarterPlanBody()
-export const provisionProfessionalPlanBody: CreateProductRequest = new ProvisionProfessionalPlanBody()
-export const provisionEnterprisePlanBody: CreateProductRequest = new ProvisionEnterprisePlanBody()
-export const failedProduct: CreateProductRequest = new FailedRequest()
+export const createProduct = (productLiteral: typeof ProvisionStarterPlanBody | typeof ProvisionProfessionalPlanBody | typeof ProvisionEnterprisePlanBody) => {
+    return new productLiteral()
+}
