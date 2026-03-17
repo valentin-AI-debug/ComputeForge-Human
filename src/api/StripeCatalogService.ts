@@ -49,22 +49,22 @@ export class CatalogService {
        return createdProduct
     }
 
-    async provisionProfessionalPlan(): Promise<Stripe.Product> {
+    async provisionProfessionalPlan(): Promise<{createdProduct: Stripe.Product, productBody: any}> {
        const professionalProductBody = createProduct(ProvisionProfessionalPlanBody)
        const createdProduct = await this.product.createProduct(professionalProductBody)
        this.professionalProduct.id = createdProduct.id
        const professionalPriceBody = createPrice(ProvisionProfessionalPlanPrice, this.professionalProduct.id) 
        await this.price.createAPrice(professionalPriceBody)
-       return createdProduct
+       return {createdProduct: createdProduct, productBody: professionalProductBody}
 }
 
-    async provisionEnterprisePlan(): Promise<Stripe.Product> {
+    async provisionEnterprisePlan(): Promise<{createdProduct: Stripe.Product, productBody: any}> {
         const enterpriseProductBody = createProduct(ProvisionEnterprisePlanBody)
         const createdProduct = await this.product.createProduct(enterpriseProductBody)
         this.enterpriseProduct.id = createdProduct.id
         const enterprisePriceBody = createPrice(ProvisionEnterprisePlanPrice, this.enterpriseProduct.id)
         await this.price.createAPrice(enterprisePriceBody)
-        return createdProduct
+        return {createdProduct: createdProduct, productBody: enterpriseProductBody}
     }
     archiveProduct(productId: string): void {
         this.product.stripeClient.products.update(productId, {active: false})
