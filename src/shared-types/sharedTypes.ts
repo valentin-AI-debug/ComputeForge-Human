@@ -26,6 +26,7 @@ type  extendenRequestFields = {
   shippable? : boolean
   statement_descriptor?: string
   unit_label?: string
+  url: string
 }
 export type CreateBasicProductRequest = {
   name: string
