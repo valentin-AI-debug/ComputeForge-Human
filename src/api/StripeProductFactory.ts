@@ -23,7 +23,7 @@ export class BasicProduct implements CreateProductRequest {
     shippable?: boolean
     statement_descriptor?: string
     unit_label? : string
-    url: string
+    url?: string
 }
 
 export class ProvisionStarterPlanBody extends BasicProduct {
