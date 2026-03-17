@@ -70,6 +70,8 @@ class FailedRequest extends BasicProduct  {
          this.description = 'This is a product without a name'
     }
 }
-const createProduct = (productLiteral: typeof ProvisionStarterPlanBody | typeof ProvisionProfessionalPlanBody | typeof ProvisionEnterprisePlanBody) => {
-    return new productLiteral()
-}
+
+export const provisionStarterPlanBody: CreateProductRequest= new ProvisionStarterPlanBody()
+export const provisionProfessionalPlanBody: CreateProductRequest = new ProvisionProfessionalPlanBody()
+export const provisionEnterprisePlanBody: CreateProductRequest = new ProvisionEnterprisePlanBody()
+export const failedProduct: CreateProductRequest = new FailedRequest()
