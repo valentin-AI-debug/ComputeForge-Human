@@ -1,7 +1,7 @@
 import { Stripe } from "stripe"
 import { StripeApiClient } from "./StripeApiClient"
 import { ProvisionEnterprisePlanPrice, ProvisionStarterPlanPrice, ProvisionProfessionalPlanPrice, createPrice } from "./StripePriceFactory";
-import { ProvisionEnterprisePlanBody, ProvisionProfessionalPlanBody, ProvisionStarterPlanBody } from "./StripeProductFactory";
+import { ProvisionEnterprisePlanBody, ProvisionProfessionalPlanBody, ProvisionStarterPlanBody, createProduct } from "./StripeProductFactory";
 
 class Product {
     stripeClient: any;
@@ -26,7 +26,7 @@ class Price {
 }
 
 
-class CatalogService {
+export class CatalogService {
     private product : Product
     private price : Price
     private professionalProduct: {id: string}
@@ -40,22 +40,31 @@ class CatalogService {
         this.starterProduct = {id: ""}
     }
 
-    async provisionStarterPlan(): Promise<void> {
-       this.starterProduct.id = (await this.product.createProduct(ProvisionStarterPlanBody)).id
+    async provisionStarterPlan(): Promise<Stripe.Product> {
+       const starterProductBody = createProduct(ProvisionStarterPlanBody)
+       const createdProduct = await this.product.createProduct(starterProductBody)
+       this.starterProduct.id = createdProduct.id
        const startedPriceBody = createPrice(ProvisionStarterPlanPrice, this.starterProduct.id)
-    this.price.createAPrice(startedPriceBody)
+       await this.price.createAPrice(startedPriceBody)
+       return createdProduct
     }
 
-    async provisionProfessionalPlan(): Promise<void> {
-       this.professionalProduct.id =  (await this.product.createProduct(ProvisionProfessionalPlanBody)).id
+    async provisionProfessionalPlan(): Promise<Stripe.Product> {
+       const professionalProductBody = createProduct(ProvisionProfessionalPlanBody)
+       const createdProduct = await this.product.createProduct(professionalProductBody)
+       this.professionalProduct.id = createdProduct.id
        const professionalPriceBody = createPrice(ProvisionProfessionalPlanPrice, this.professionalProduct.id) 
-      this.price.createAPrice(professionalPriceBody)
+       await this.price.createAPrice(professionalPriceBody)
+       return createdProduct
 }
 
-    async provisionEnterprisePlan(): Promise<void> {
-        this.enterpriseProduct.id = (await this.product.createProduct(ProvisionEnterprisePlanBody)).id
-       const enterprisePriceBody = createPrice(ProvisionEnterprisePlanPrice, this.enterpriseProduct.id)
-        this.price.createAPrice(enterprisePriceBody)
+    async provisionEnterprisePlan(): Promise<Stripe.Product> {
+        const enterpriseProductBody = createProduct(ProvisionEnterprisePlanBody)
+        const createdProduct = await this.product.createProduct(enterpriseProductBody)
+        this.enterpriseProduct.id = createdProduct.id
+        const enterprisePriceBody = createPrice(ProvisionEnterprisePlanPrice, this.enterpriseProduct.id)
+        await this.price.createAPrice(enterprisePriceBody)
+        return createdProduct
     }
     archiveProduct(productId: string): void {
         this.product.stripeClient.products.update(productId, {active: false})
