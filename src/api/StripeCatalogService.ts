@@ -1,5 +1,7 @@
 import { Stripe } from "stripe"
 import { StripeApiClient } from "./StripeApiClient"
+import { ProvisionEnterprisePlanBody, ProvisionProfessionalPlanBody, ProvisionStarterPlanBody, createProduct } from "./StripeProductFactory";
+import { createPrice, ProvisionEnterprisePlanPrice, ProvisionProfessionalPlanPrice, ProvisionStarterPlanPrice } from "./StripePriceFactory";
 
 class Product {
     stripeClient: any;
@@ -24,7 +26,7 @@ class Price {
 }
 
 
-class CatalogService {
+export class CatalogService {
     private product : Product
     private price : Price
     private professionalProduct: {id: string}
@@ -38,50 +40,34 @@ class CatalogService {
         this.starterProduct = {id: ""}
     }
 
-    async provisionStarterPlan(): Promise<void> {
-       this.starterProduct.id = (await this.product.createProduct({
-            "description": "Starter AI Product Description",
-            "marketing_features": [
-               {"name": "feature : Basic AI capabilities"},
-               {"name": "benefits: Access to basic AI tools, Community support"}
-            ],
-            "name": "Starter AI Product ",
-            "url": "https://example.com/starter-product"
-        })).id
+    async provisionStarterPlan(): Promise<Stripe.Product> {
+       const starterProductBody = createProduct(ProvisionStarterPlanBody)
+       const createdProduct = await this.product.createProduct(starterProductBody)
+       this.starterProduct.id = createdProduct.id
        const startedPriceBody = createPrice(ProvisionStarterPlanPrice, this.starterProduct.id)
-    this.price.createAPrice(startedPriceBody)
+       await this.price.createAPrice(startedPriceBody)
+       return createdProduct
     }
 
-    async provisionProfessionalPlan(): Promise<void> {
-       this.professionalProduct.id =  (await this.product.createProduct({
-    "description": "Professional AI Product Description",
-  "marketing_features": 
-  [
-  {"name":  "feature:Advanced AI capabilities",},
-  {"name" : "benefits:Access to advanced AI tools, Priority support"}
- ],
-   "name": "Professional AI Product",
-   "url": "https://example.com/professional-product"
-  })).id
+    async provisionProfessionalPlan(): Promise<{createdProduct: Stripe.Product, productBody: any}> {
+       const professionalProductBody = createProduct(ProvisionProfessionalPlanBody)
+       const createdProduct = await this.product.createProduct(professionalProductBody)
+       this.professionalProduct.id = createdProduct.id
        const professionalPriceBody = createPrice(ProvisionProfessionalPlanPrice, this.professionalProduct.id) 
-      this.price.createAPrice(professionalPriceBody)
+       await this.price.createAPrice(professionalPriceBody)
+       return {createdProduct: createdProduct, productBody: professionalProductBody}
 }
 
-    async provisionEnterprisePlan(): Promise<void> {
-        this.enterpriseProduct.id = (await this.product.createProduct({
-    "description": "Enterprise AI Product Description",
-    "marketing_features": 
-    [
-      {name: "feature :Enterprise AI capabilities"},
-      {name: "benefits :Access to enterprise AI tools, Dedicated support"}
-    ],
-    "name": "Enterprise AI Product",
-    "url": "https://example.com/enterprise-product"
-  })).id
-       const enterprisePriceBody = createPrice(ProvisionEnterprisePlanPrice, this.enterpriseProduct.id)
-        this.price.createAPrice(enterprisePriceBody)
+    async provisionEnterprisePlan(): Promise<{createdProduct: Stripe.Product, productBody: any}> {
+        const enterpriseProductBody = createProduct(ProvisionEnterprisePlanBody)
+        const createdProduct = await this.product.createProduct(enterpriseProductBody)
+        this.enterpriseProduct.id = createdProduct.id
+        const enterprisePriceBody = createPrice(ProvisionEnterprisePlanPrice, this.enterpriseProduct.id)
+        await this.price.createAPrice(enterprisePriceBody)
+        return {createdProduct: createdProduct, productBody: enterpriseProductBody}
     }
     archiveProduct(productId: string): void {
         this.product.stripeClient.products.update(productId, {active: false})
     }
 }
+
