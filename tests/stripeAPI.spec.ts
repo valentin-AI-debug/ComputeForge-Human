@@ -1,5 +1,4 @@
 import { test as base } from '@playwright/test';
-import { succesfullBasicProoduct} from '../src/api/StripeFactory';
 import {ProductValidator} from '../src/api/StripeProductValidator';
 import { CatalogService } from '../src/api/StripeCatalogService';
 
@@ -9,7 +8,6 @@ type stripeFixture = {
 
 export const test = base.extend<stripeFixture>({
   catalogService: async ({}, use) => {
-    // const stripeInstance = StripeApiClient.getInstance(); 
     await use(new CatalogService());
   }
 })
@@ -25,6 +23,19 @@ test('should create a basic subscription product', async ({ catalogService  }) =
     const validator = new ProductValidator()
     validator.validateProductResponse(response.productBody, response.createdProduct)
 });
+test('should create a professional subscription product', async ({ catalogService  }) => {     
+    const response = await catalogService.provisionProfessionalPlan()
+    console.log(response)
+    const validator = new ProductValidator()
+    validator.validateProductResponse(response.productBody, response.createdProduct)
+});
+test('should create a enterprise subscription product', async ({ catalogService  }) => {     
+    const response = await catalogService.provisionEnterprisePlan()
+    console.log(response)
+    const validator = new ProductValidator()
+    validator.validateProductResponse(response.productBody, response.createdProduct)
+});
+
 
 // test('should create an extended subscription product', async ({ stripeClient }) => {     
 //     const response = await stripeClient.createProduct(succesfullProductWithAllBasicFields)

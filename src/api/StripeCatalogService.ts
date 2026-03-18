@@ -40,13 +40,20 @@ export class CatalogService {
         this.starterProduct = {id: ""}
     }
 
-    async provisionStarterPlan(): Promise<Stripe.Product> {
+    async provisionStarterPlan(): Promise<{createdProduct: Stripe.Product, productBody: any}> {
        const starterProductBody = createProduct(ProvisionStarterPlanBody)
+       console.log('creating product...')
        const createdProduct = await this.product.createProduct(starterProductBody)
+       console.log('product created, creating price...')
+       console.log(createdProduct)
        this.starterProduct.id = createdProduct.id
        const startedPriceBody = createPrice(ProvisionStarterPlanPrice, this.starterProduct.id)
-       await this.price.createAPrice(startedPriceBody)
-       return createdProduct
+       console.log(startedPriceBody)
+       const createdPrice = await this.price.createAPrice(startedPriceBody)
+       console.log('price created')
+       console.log(createdPrice)
+       return {createdProduct: createdProduct, productBody: starterProductBody}
+
     }
 
     async provisionProfessionalPlan(): Promise<{createdProduct: Stripe.Product, productBody: any}> {

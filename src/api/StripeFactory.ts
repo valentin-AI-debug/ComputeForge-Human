@@ -1,7 +1,7 @@
 import { CreateProductRequest } from "../shared-types/sharedTypes"
 
 class BasicProduct implements CreateProductRequest {
-    name = ""
+    name = "Default Product Name"
     description? : string
     images?: string[] 
     metadata? : Record<string, string>

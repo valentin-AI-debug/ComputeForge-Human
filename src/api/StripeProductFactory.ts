@@ -34,6 +34,7 @@ export class ProvisionStarterPlanBody extends BasicProduct {
                {"name": "feature : Basic AI capabilities"},
                {"name": "benefits: Access to basic AI tools, Community support"}
             ],
+            this.name = "Starter AI Product",
             this.url = "https://example.com/starter-product"
     }
 }

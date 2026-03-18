@@ -1,6 +1,5 @@
 
 export type CreatePriceRequest = {
-  name?: string
   billing_scheme: string
   currency: string
   product: string
@@ -13,6 +12,7 @@ export type CreatePriceRequest = {
   tax_behavior?: string
   tiers_mode?: string
   unit_amount?: number
+  tiers?: {}
 }
 
 type  extendenRequestFields = {
