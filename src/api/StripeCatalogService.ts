@@ -1,6 +1,7 @@
 import { Stripe } from "stripe"
 import { StripeApiClient } from "./StripeApiClient"
 import { ProvisionEnterprisePlanBody, ProvisionProfessionalPlanBody, ProvisionStarterPlanBody, createProduct } from "./StripeProductFactory";
+import { createPrice, ProvisionEnterprisePlanPrice, ProvisionProfessionalPlanPrice, ProvisionStarterPlanPrice } from "./StripePriceFactory";
 
 class Product {
     stripeClient: any;
