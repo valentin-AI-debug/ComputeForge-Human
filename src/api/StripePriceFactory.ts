@@ -1,4 +1,4 @@
-
+import { CreatePriceRequest } from "../shared-types/sharedTypes"
 
 export class BasicPrice implements CreatePriceRequest {
   "name": string
@@ -9,7 +9,7 @@ export class BasicPrice implements CreatePriceRequest {
   "custom_unit_amount": null
   "product": any
   "recurring": {
-    "interval": string,
+    "interval": "day" | "week" | "month" | "year"
     "interval_count": number
     "trial_period_days": null,
     "usage_type": string
